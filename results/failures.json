@@ -1,0 +1,107 @@
+{
+  "R1_anti_pinch": {
+    "run": 26,
+    "sequence": [
+      [
+        300,
+        "child_lock_on"
+      ],
+      [
+        500,
+        "signal_back"
+      ],
+      [
+        550,
+        "remote_close"
+      ],
+      [
+        600,
+        "obstacle_on"
+      ],
+      [
+        650,
+        "drive"
+      ]
+    ]
+  },
+  "R2_child_lock": {
+    "run": 29,
+    "sequence": [
+      [
+        4000,
+        "obstacle_off"
+      ],
+      [
+        4300,
+        "driver_stop"
+      ],
+      [
+        6300,
+        "rear_up"
+      ],
+      [
+        7300,
+        "child_lock_on"
+      ]
+    ]
+  },
+  "R3_reboot_quiet": {
+    "run": 15,
+    "sequence": [
+      [
+        4000,
+        "driver_up"
+      ],
+      [
+        4200,
+        "reboot"
+      ],
+      [
+        4800,
+        "rear_down"
+      ],
+      [
+        8800,
+        "driver_up"
+      ]
+    ]
+  },
+  "R4_signal_loss": {
+    "run": 14,
+    "sequence": [
+      [
+        1000,
+        "remote_close"
+      ],
+      [
+        1100,
+        "signal_lost"
+      ],
+      [
+        1110,
+        "signal_lost"
+      ],
+      [
+        1160,
+        "drive"
+      ],
+      [
+        2160,
+        "driver_down"
+      ]
+    ]
+  },
+  "R5_rain_close": {
+    "run": 245,
+    "sequence": [
+      [
+        2000,
+        "rain_on"
+      ],
+      [
+        3000,
+        "child_lock_on"
+      ]
+    ]
+  }
+}
