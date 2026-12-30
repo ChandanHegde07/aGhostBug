@@ -1,0 +1,4 @@
+bug,rule,trials,budget_per_trial,trials_found,first_run_by_seed_0_to_9
+pinch_rearm_race,R1_anti_pinch,10,1000,0,;;;;;;;;;
+reboot_pending_race,R3_reboot_quiet,10,1000,0,;;;;;;;;;
+rain_unlock_race,R5_rain_close,10,1000,0,;;;;;;;;;

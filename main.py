@@ -1,10 +1,10 @@
 """python main.py                      run the random baseline
    python main.py --replay results/failures.json"""
 import argparse, csv, json, os, statistics
-from b_ghostbug.controller import BUGS
-from b_ghostbug.oracles import RULES
-from b_ghostbug.random_tester import campaign
-from b_ghostbug.simulator import run
+from ghostbug.controller import BUGS
+from ghostbug.oracles import RULES
+from ghostbug.random_tester import campaign
+from ghostbug.simulator import run
 
 
 def main():
