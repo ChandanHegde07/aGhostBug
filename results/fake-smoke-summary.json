@@ -1,0 +1,184 @@
+{
+  "settings": {
+    "model": "fake-smoke-only",
+    "simulation_budget_each": 5,
+    "max_sequence_length_each": 8,
+    "random_seed": 2026
+  },
+  "agent": {
+    "findings": {
+      "R3_reboot_quiet": {
+        "run": 2,
+        "at_ms": 220,
+        "sequence": [
+          [
+            0,
+            "remote_close"
+          ],
+          [
+            10,
+            "signal_lost"
+          ],
+          [
+            20,
+            "reboot"
+          ]
+        ]
+      },
+      "R4_signal_loss": {
+        "run": 2,
+        "at_ms": 520,
+        "sequence": [
+          [
+            0,
+            "remote_close"
+          ],
+          [
+            10,
+            "signal_lost"
+          ],
+          [
+            20,
+            "reboot"
+          ]
+        ]
+      },
+      "R5_rain_close": {
+        "run": 3,
+        "at_ms": 10000,
+        "sequence": [
+          [
+            0,
+            "rain_on"
+          ],
+          [
+            10,
+            "child_lock_on"
+          ],
+          [
+            20,
+            "child_lock_off"
+          ]
+        ]
+      },
+      "R2_child_lock": {
+        "run": 4,
+        "at_ms": 10,
+        "sequence": [
+          [
+            0,
+            "rear_up"
+          ],
+          [
+            10,
+            "child_lock_on"
+          ]
+        ]
+      }
+    },
+    "simulation_runs": 5,
+    "model_calls": 5,
+    "tokens": 0,
+    "coverage": {
+      "states": [
+        "front=closing;rear=closing;child_lock=off;signal=lost;booting=no",
+        "front=closing;rear=closing;child_lock=off;signal=ok;booting=no",
+        "front=closing;rear=stopped;child_lock=off;signal=ok;booting=no",
+        "front=closing;rear=stopped;child_lock=on;signal=ok;booting=no",
+        "front=opening;rear=stopped;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=closing;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=closing;child_lock=on;signal=ok;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=lost;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=lost;booting=yes",
+        "front=stopped;rear=stopped;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=ok;booting=yes",
+        "front=stopped;rear=stopped;child_lock=on;signal=ok;booting=no"
+      ],
+      "covered": 12,
+      "universe": 72
+    },
+    "stop_reason": "simulation budget reached",
+    "wall_seconds": 0.005182166998565663
+  },
+  "random": {
+    "findings": {
+      "R3_reboot_quiet": {
+        "run": 4,
+        "at_ms": 3410,
+        "sequence": [
+          [
+            10,
+            "obstacle_off"
+          ],
+          [
+            610,
+            "child_lock_on"
+          ],
+          [
+            1610,
+            "remote_close"
+          ],
+          [
+            2210,
+            "signal_back"
+          ],
+          [
+            3210,
+            "reboot"
+          ]
+        ]
+      },
+      "R1_anti_pinch": {
+        "run": 5,
+        "at_ms": 4900,
+        "sequence": [
+          [
+            50,
+            "signal_lost"
+          ],
+          [
+            100,
+            "park"
+          ],
+          [
+            4100,
+            "remote_stop"
+          ],
+          [
+            4400,
+            "obstacle_on"
+          ],
+          [
+            4500,
+            "drive"
+          ],
+          [
+            4800,
+            "driver_up"
+          ],
+          [
+            5400,
+            "signal_back"
+          ]
+        ]
+      }
+    },
+    "simulation_runs": 5,
+    "coverage": {
+      "states": [
+        "front=closing;rear=closing;child_lock=on;signal=ok;booting=no",
+        "front=closing;rear=stopped;child_lock=off;signal=lost;booting=no",
+        "front=closing;rear=stopped;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=closing;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=lost;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=ok;booting=no",
+        "front=stopped;rear=stopped;child_lock=off;signal=ok;booting=yes",
+        "front=stopped;rear=stopped;child_lock=on;signal=ok;booting=no",
+        "front=stopped;rear=stopped;child_lock=on;signal=ok;booting=yes"
+      ],
+      "covered": 9,
+      "universe": 72
+    },
+    "wall_seconds": 0.005400291000114521
+  }
+}

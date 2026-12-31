@@ -12,9 +12,9 @@ failure to a short sequence that people can reproduce, and suggest a software
 fix. Each suggested fix should be checked against the original failure and all
 safety rules, so fixing one conflict does not create another.
 
-The current project provides the simulated controller, five safety rules,
-random testing, a sequence minimizer, and planted bugs for evaluation. It does
-not yet include the LLM search or patch generation loop.
+The project includes the simulated controller, five safety rules, random
+testing, a sequence minimizer, and planted bugs for evaluation. The Groq agent
+search is in progress; verified patch generation is future work.
 
 Needs Python 3.8+. No external packages.
 
@@ -24,11 +24,19 @@ Needs Python 3.8+. No external packages.
     python main.py --replay results/failures.json
 
 ## Layout
-- ghostbug/controller.py    body controller with eight planted bugs (BUGS)
-- ghostbug/oracles.py       five safety rules
-- ghostbug/simulator.py     virtual-time simulator
-- ghostbug/random_tester.py random baseline
+- base_ghostbug/controller.py     simulated controller
+- base_ghostbug/oracles.py        five safety rules
+- base_ghostbug/simulator.py      virtual-time simulator and state coverage
+- base_ghostbug/random_tester.py  random baseline
+- base_ghostbug/agent.py          Groq agent and discovery loop
+- run_discovery_trial.py          one agent/random comparison
 - results/                  baseline.csv and example failing sequences
+
+Set `GROQ_API_KEY` in the environment or in the ignored `.env` file. Set
+`GROQ_MODEL` there or use `--model` to choose a model. Run one small trial with
+`python3 run_discovery_trial.py`; by default, both methods get 5 simulation
+runs and a maximum sequence length of 8. The agent does not receive controller
+code, planted bug names, or tests.
 
 ## Rules and planted bugs
 | Rule | Requirement | Bug |

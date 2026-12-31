@@ -1,5 +1,3 @@
-"""Delta-debugging and timing minimization for failing event sequences."""
-
 from .simulator import run
 
 

@@ -1,8 +1,8 @@
 import unittest
-from ghostbug.controller import BUGS
-from ghostbug.random_tester import campaign
-from ghostbug.minimizer import minimize
-from ghostbug.simulator import run
+from base_ghostbug.controller import BUGS
+from base_ghostbug.random_tester import campaign
+from base_ghostbug.minimizer import minimize
+from base_ghostbug.simulator import run
 
 CASES = {
     "pinch_edge": ("R1_anti_pinch", [(0, "obstacle_on"), (100, "driver_up")]),
