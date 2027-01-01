@@ -29,7 +29,9 @@ Needs Python 3.8+. No external packages.
 - base_ghostbug/simulator.py      virtual-time simulator and state coverage
 - base_ghostbug/random_tester.py  random baseline
 - base_ghostbug/agent.py          Groq agent and discovery loop
+- base_ghostbug/repair.py         temporary-copy patch verification
 - run_discovery_trial.py          one agent/random comparison
+- run_repair.py                   print a verified repair diff for review
 - results/                  baseline.csv and example failing sequences
 
 Set `GROQ_API_KEY` in the environment or in the ignored `.env` file. Set
@@ -37,6 +39,15 @@ Set `GROQ_API_KEY` in the environment or in the ignored `.env` file. Set
 `python3 run_discovery_trial.py`; by default, both methods get 5 simulation
 runs and a maximum sequence length of 8. The agent does not receive controller
 code, planted bug names, or tests.
+
+To propose a repair, use `python3 run_repair.py --failures results/failures.json
+--rule R4_signal_loss`. The loop minimizes the failure, asks Groq for a
+controller-only source patch, checks the original and nearby timings, runs the
+unchanged tests and paired random sequences in timed subprocesses, and prints
+the diff. It never edits the working controller; review and approve the diff
+before applying it.
+
+Run the repair-loop fake-LLM checks with `python3 -m unittest checks.repair_loop`.
 
 ## Rules and planted bugs
 | Rule | Requirement | Bug |
@@ -62,7 +73,8 @@ Each bug was enabled alone for 10 deterministic trials of 1,000 runs with
 Per-seed results are recorded in `results/harder_bug_rates.csv`.
 
 ## Notes for evaluation
-- The LLM agent must not see controller.py, or it can read the bugs. Bug names give them away.
+- The discovery agent does not see controller code. The repair step receives it
+  so it can propose a controller-only patch.
 - The original five bugs are shallow. The three added timing bugs require the
   ordered sequences above and were not found in the measured random campaigns.
 - The obstacle sensor covers the front window only.
